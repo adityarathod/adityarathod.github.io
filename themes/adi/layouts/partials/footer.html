@@ -5,8 +5,7 @@
   class="mt-8 pb-10 flex flex-row items-center text-sm text-zinc-700 dark:text-zinc-400"
 >
   <div class="flex-1">
-    <p>Copyright {{ now.Year }} {{ .Site.Params.Author.name }}.</p>
-    <p class="text-xs mt-1 opacity-50" id="special-msg">last played on spotify: loading...</p>
+    <p><abbr title="Copyright {{ now.Year }} {{ .Site.Params.Author.name }}." class="underline decoration-dotted decoration-zinc-400 underline-offset-4 dark:decoration-zinc-600">&copy; {{ now.Year }}</abbr></p>
   </div>
   <div>
     <button class="btn-dark text-cyan"></button>
@@ -42,16 +41,4 @@
   btnDark.addEventListener('click', () => {
     setDark(localStorage.getItem('dark') !== 'true');
   });
-</script>
-
-{{/* Special messages */}}
-<script>
-  (async () => {
-    const res = await fetch('https://recentfm.rknight.me/now.php?username=adibytes&emoji=a&nomoji=true');
-    const data = await res.json();
-    const html = data.content || '';
-    const textMatch = html.match(/>([^<]+)<\/a>/);
-    const title = textMatch ? textMatch[1].toLowerCase() : 'unavailable';
-    document.querySelector('#special-msg').textContent = `last played on spotify: ${title}`;
-  })();
 </script>
